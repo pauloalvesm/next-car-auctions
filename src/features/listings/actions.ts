@@ -17,12 +17,14 @@ export async function getListings(params: ListingSearchParams = {}): Promise<Pag
     });
 
     if (searchTerm) query.set("searchTerm", searchTerm.toString());
+    query.set("orderBy", orderBy?.toString() || "endingSoon");
+    query.set("filterBy", filterBy?.toString() || "live");
 
     const res = await fetch(
         `http://localhost:6001/search?${query}`
     );
 
-    if (!res.ok) throw new Error('Failed to fetch data');
+    if (!res.ok) throw new Error("Failed to fetch data");
 
     return res.json();
 }

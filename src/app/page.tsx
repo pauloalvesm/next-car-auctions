@@ -1,6 +1,7 @@
 import EmptyState from "@/components/EmptyState";
 import { AppPagination } from "@/components/ui/app-pagination";
 import { getListings } from "@/features/listings/actions";
+import Filters from "@/features/listings/Filters";
 import Listings from "@/features/listings/Listings";
 
 export default async function Home(props: PageProps<"/">) {
@@ -16,6 +17,7 @@ export default async function Home(props: PageProps<"/">) {
                 
             ) : (
                 <>
+                    <Filters />
                     <Listings auctions={data.results}/>
                     <AppPagination
                         page={Number(searchParams["pageNumber"]) || 1}
