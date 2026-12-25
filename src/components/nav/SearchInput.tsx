@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {usePathname, useRouter, useSearchParams} from "next/navigation";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group";
@@ -12,6 +12,12 @@ export default function SearchInput() {
     const searchParams = useSearchParams();
     const urlSearchTerm = searchParams.get("searchTerm") ?? "";
     const [value, setValue] = useState(() => searchParams.get("searchTerm") ?? "");
+    const [prevSearchTerm, setPrevSearchTerm] = useState(urlSearchTerm);
+
+    if (urlSearchTerm !== prevSearchTerm) {
+        setPrevSearchTerm(urlSearchTerm);
+        setValue(urlSearchTerm);
+    }
 
     const search = (term: string) => {
         const params = new URLSearchParams(searchParams);
