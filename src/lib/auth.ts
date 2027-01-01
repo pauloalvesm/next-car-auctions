@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
-import { genericOAuth } from "better-auth/plugins";
+import { genericOAuth, username } from "better-auth/plugins";
+import {headers} from "next/headers";
 
 export const auth = betterAuth({
     plugins: [
@@ -17,5 +18,21 @@ export const auth = betterAuth({
           // Add more providers as needed
         ],
       }),
+      username()
     ],
 });
+
+export async function getCurrentUser() {
+    try {
+        const session = await auth.api.getSession({
+            headers: await headers()
+        });
+        
+        if (!session) return null;
+        
+        return session.user;
+    } catch (error) {
+        console.log(error);
+        return null;
+    }
+}
