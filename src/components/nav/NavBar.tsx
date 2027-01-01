@@ -3,8 +3,12 @@ import {CarFront} from "lucide-react";
 import Link from "next/link";
 import SearchInput from "./SearchInput";
 import LoginButton from "./LoginButton";
+import { getCurrentUser } from "@/lib/auth";
+import { UserMenu } from "./UserMenu";
 
-export default function NavBar() {
+export default async function NavBar() {
+    const user = await getCurrentUser();
+
     return (
         <div>
             <header className="sticky top-0 z-50 p-3 bg-background items-center shadow-lg flex justify-between">
@@ -13,7 +17,11 @@ export default function NavBar() {
                     <div>Carsties Auctions</div>
                 </Link>
                 <SearchInput />
-                <LoginButton />
+                {user ? (
+                    <UserMenu user={user} />
+                ) : (
+                    <LoginButton />
+                )}
             </header>
         </div>
     );
